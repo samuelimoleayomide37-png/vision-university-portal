@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision University | Student Portal Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #7D265A;
+            --brand-dark: #5D1C43;
+            --bg-main: #F4F5F7;
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { background: var(--bg-main); color: var(--text-main); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+
+        .form-container { width: 100%; max-width: 500px; }
+        .logo-area { text-align: center; margin-bottom: 24px; }
+        .logo-area h1 { font-size: 26px; font-weight: 900; color: var(--brand-primary); letter-spacing: -0.5px; }
+        
+        .form-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .form-card h2 { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+        .form-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: span 2; }
+        
+        .form-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-main); letter-spacing: 0.5px; }
+        .form-input { padding: 11px 14px; background: #F9FAFB; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; color: var(--text-main); outline: none; transition: 0.2s; width: 100%; }
+        .form-input:focus { border-color: var(--brand-primary); background: white; }
+        
+        .btn-submit { width: 100%; padding: 12px 20px; background: var(--brand-primary); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        .btn-submit:hover { background: var(--brand-dark); }
+
+        .login-link { display: block; text-align: center; margin-top: 20px; color: var(--text-muted); text-decoration: none; font-size: 14px; }
+        .login-link a { color: var(--brand-primary); font-weight: 600; text-decoration: none; }
+        .login-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="logo-area">
+        <h1>VISION PORTAL</h1>
+    </div>
+    
+    <div class="form-card">
+        <h2>Create Student Account</h2>
+        <p>Register your parameters directly into the academic ledger system.</p>
+
+        <form action="/student/register" method="POST" class="form-grid">
+            <div class="form-group full">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-input" placeholder="e.g. Ojo Samuel Imoleayomide" required>
+            </div>
+
+            <div class="form-group full">
+                <label class="form-label">Matric Number</label>
+                <input type="text" name="matricNumber" class="form-input" placeholder="e.g. 24MLS173" required>
+            </div>
+
+            <div class="form-group full">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-input" placeholder="samuel@vision.com" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Department</label>
+                <input type="text" name="department" class="form-input" placeholder="Medical Laboratory" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Current Level</label>
+                <select name="level" class="form-input">
+                    <option value="100">100 Level</option>
+                    <option value="200">200 Level</option>
+                    <option value="300">300 Level</option>
+                    <option value="400">400 Level</option>
+                    <option value="500">500 Level</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label class="form-label">Security Password</label>
+                <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-group full">
+                <button type="submit" class="btn-submit">Complete Portal Registration</button>
+                <p class="login-link">Already registered? <a href="/student/login">Sign In here</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

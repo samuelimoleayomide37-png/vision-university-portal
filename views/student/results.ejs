@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision University | Academic Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #7D265A;  /* Vision University Plum */
+            --brand-dark: #5D1C43;
+            --sidebar-bg: #1A0512;      /* Rich dark plum sidebar */
+            --bg-main: #F4F5F7;         /* Clean grey canvas */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --success: #10B981;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { background: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar { width: 260px; background: var(--sidebar-bg); padding: 40px 20px; display: flex; flex-direction: column; }
+        .brand { font-size: 20px; font-weight: 900; color: #FFFFFF; margin-bottom: 50px; text-align: center; letter-spacing: 1px; }
+        .nav-link { display: block; padding: 14px 20px; color: #A3A3A3; text-decoration: none; border-radius: 10px; margin-bottom: 10px; font-weight: 500; transition: 0.2s; }
+        .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+        .nav-link.active { background: var(--brand-primary); color: #FFFFFF; }
+
+        /* MAIN CONTENT PANEL */
+        .main { flex: 1; padding: 50px 40px; }
+        header h1 { font-size: 32px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        header p { color: var(--text-muted); font-size: 15px; font-weight: 500; }
+
+        /* PERFORMANCE HERO BADGE */
+        .gpa-card { background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark)); border-radius: 16px; padding: 32px; color: white; display: flex; justify-content: space-between; align-items: center; margin-top: 40px; box-shadow: 0 10px 15px -3px rgba(125, 38, 90, 0.15); }
+        .gpa-num { font-size: 48px; font-weight: 900; letter-spacing: -1px; }
+        .gpa-class { font-size: 16px; font-weight: 600; opacity: 0.9; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* DATA TABLE ARCHITECTURE */
+        .table-container { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-top: 30px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #F9FAFB; padding: 16px 24px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-color); letter-spacing: 0.5px; }
+        td { padding: 18px 24px; font-size: 14px; border-bottom: 1px solid var(--border-color); color: var(--text-main); font-weight: 500; }
+        tr:last-child td { border-bottom: none; }
+
+        .badge-grade { display: inline-block; padding: 6px 12px; background: rgba(125, 38, 90, 0.1); color: var(--brand-primary); font-weight: 700; border-radius: 6px; font-size: 13px; }
+        .no-data { padding: 40px; text-align: center; color: var(--text-muted); font-weight: 500; }
+        
+        .btn-action { display: inline-block; padding: 12px 24px; background: #374151; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; transition: 0.2s; margin-top: 20px; }
+        .btn-action:hover { background: #1F2937; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">VISION PORTAL</div>
+        <a href="/student/dashboard" class="nav-link">Dashboard</a>
+        <a href="/student/profile" class="nav-link">Personal Profile</a>
+        <a href="/student/courses" class="nav-link">Course Registration</a>
+        <a href="/student/logout" class="nav-link" style="color: #F87171; margin-top: auto;">Sign Out</a>
+    </aside>
+
+    <main class="main">
+        <header>
+            <h1>Academic Results</h1>
+            <p>Real-time point tracking evaluations for <%= student.name %>.</p>
+        </header>
+
+        <section class="gpa-card">
+            <div>
+                <p style="font-size: 13px; font-weight: 700; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px;">Cumulative CGPA Status</p>
+                <div class="gpa-num"><%= summary.gpa %> <span style="font-size: 20px; font-weight: 500; opacity: 0.7;">/ 5.00</span></div>
+            </div>
+            <div style="text-align: right;">
+                <p style="font-size: 12px; font-weight: 600; opacity: 0.7;">Academic Standing Class</p>
+                <div class="gpa-class"><%= summary.class %></div>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Module / Subject</th>
+                        <th>Credit Units</th>
+                        <th>Raw Score</th>
+                        <th>Assigned Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (results && results.length > 0) { %>
+                        <% results.forEach(item => { %>
+                            <tr>
+                                <td style="font-weight: 600; color: #111827;"><%= item.course %></td>
+                                <td><%= item.creditUnit || 3 %> Units</td>
+                                <td style="font-family: monospace; font-size: 15px;"><%= item.score %></td>
+                                <td><span class="badge-grade"><%= item.grade || 'N/A' %></span></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4" class="no-data">
+                                No processed terminal results found for this session metric matrix ledger.
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+        <div style="display: flex; gap: 15px;">
+            <a href="/student/dashboard" class="btn-action">← Back to Dashboard</a>
+            <a href="/student/download-transcript" class="btn-action" style="background: var(--brand-primary);">Download Transcript PDF</a>
+        </div>
+    </main>
+
+</body>
+</html>

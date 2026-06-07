@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision University | Student Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #7D265A;  /* Vision University Plum */
+            --brand-dark: #5D1C43;
+            --sidebar-bg: #1A0512;      /* Rich dark plum sidebar */
+            --bg-main: #F4F5F7;         /* Clean grey canvas */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { background: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar { width: 260px; background: var(--sidebar-bg); padding: 40px 20px; display: flex; flex-direction: column; }
+        .brand { font-size: 20px; font-weight: 900; color: #FFFFFF; margin-bottom: 50px; text-align: center; letter-spacing: 1px; }
+        .nav-link { display: block; padding: 14px 20px; color: #A3A3A3; text-decoration: none; border-radius: 10px; margin-bottom: 10px; font-weight: 500; transition: 0.2s; }
+        .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+        .nav-link.active { background: var(--brand-primary); color: #FFFFFF; }
+
+        /* MAIN CONTENT PANEL */
+        .main { flex: 1; padding: 50px 40px; }
+        header h1 { font-size: 32px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        header p { color: var(--text-muted); font-size: 15px; font-weight: 500; }
+
+        /* PROFILE CARD DISPLAY */
+        .profile-container { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-top: 40px; overflow: hidden; }
+        .profile-header { background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark)); padding: 40px; color: white; display: flex; align-items: center; gap: 24px; }
+        .profile-avatar { width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border: 3px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; text-transform: uppercase; }
+        
+        .profile-body { padding: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .info-group { display: flex; flex-direction: column; gap: 8px; }
+        .info-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
+        .info-value { font-size: 16px; font-weight: 600; color: var(--text-main); padding: 12px 16px; background: #F9FAFB; border: 1px solid var(--border-color); border-radius: 8px; }
+
+        .btn-back { display: inline-block; padding: 12px 24px; background: #374151; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; transition: 0.2s; margin-top: 20px; }
+        .btn-back:hover { background: #1F2937; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">VISION PORTAL</div>
+        <a href="/student/dashboard" class="nav-link">Dashboard</a>
+        <a href="/student/profile" class="nav-link active">Personal Profile</a>
+        <a href="/student/courses" class="nav-link">Course Registration</a>
+        <a href="/student/logout" class="nav-link" style="color: #F87171; margin-top: auto;">Sign Out</a>
+    </aside>
+
+    <main class="main">
+        <header>
+            <h1>Academic Profile</h1>
+            <p>Verified information matching institutional databases.</p>
+        </header>
+
+        <section class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar"><%= student.name ? student.name.charAt(0) : 'S' %></div>
+                <div>
+                    <h2 style="font-size: 24px; font-weight: 700;"><%= student.name %></h2>
+                    <p style="opacity: 0.8; font-size: 14px; margin-top: 4px;">Level: <%= student.level || 'N/A' %></p>
+                </div>
+            </div>
+
+            <div class="profile-body">
+                <div class="info-group">
+                    <span class="info-label">Full Name</span>
+                    <div class="info-value"><%= student.name %></div>
+                </div>
+
+                <div class="info-group">
+                    <span class="info-label">Matric Number</span>
+                    <div class="info-value" style="font-family: monospace; letter-spacing: 0.5px;"><%= student.matricNumber %></div>
+                </div>
+
+                <div class="info-group">
+                    <span class="info-label">Academic Department</span>
+                    <div class="info-value"><%= student.department || 'Not Assigned' %></div>
+                </div>
+
+                <div class="info-group">
+                    <span class="info-label">Email Address</span>
+                    <div class="info-value"><%= student.email || 'Not Provided' %></div>
+                </div>
+            </div>
+        </section>
+
+        <a href="/student/dashboard" class="btn-back">← Back to Dashboard</a>
+    </main>
+
+</body>
+</html>

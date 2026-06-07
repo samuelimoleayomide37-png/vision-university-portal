@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision University | Course Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #7D265A;  /* Vision University Plum */
+            --brand-dark: #5D1C43;
+            --sidebar-bg: #1A0512;      /* Rich dark plum sidebar */
+            --bg-main: #F4F5F7;         /* Clean grey canvas */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { background: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar { width: 260px; background: var(--sidebar-bg); padding: 40px 20px; display: flex; flex-direction: column; }
+        .brand { font-size: 20px; font-weight: 900; color: #FFFFFF; margin-bottom: 50px; text-align: center; letter-spacing: 1px; }
+        .nav-link { display: block; padding: 14px 20px; color: #A3A3A3; text-decoration: none; border-radius: 10px; margin-bottom: 10px; font-weight: 500; transition: 0.2s; }
+        .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+        .nav-link.active { background: var(--brand-primary); color: #FFFFFF; }
+
+        /* MAIN CONTENT PANEL */
+        .main { flex: 1; padding: 50px 40px; }
+        header h1 { font-size: 32px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        header p { color: var(--text-muted); font-size: 15px; font-weight: 500; }
+
+        /* COURSE REGISTRATION STATUS CARD */
+        .status-banner { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 30px; margin-top: 40px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); display: flex; justify-content: space-between; align-items: center; }
+        .badge-active { background: #DEF7EC; color: #03543F; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+
+        /* COURSE LISTING CARDS */
+        .course-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 30px; }
+        .course-row { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+        .course-row:hover { border-color: var(--brand-primary); box-shadow: 0 4px 12px rgba(125, 38, 90, 0.05); }
+        .course-info h3 { font-size: 16px; font-weight: 700; color: var(--text-main); }
+        .course-info p { font-size: 13px; color: var(--text-muted); margin-top: 2px; font-family: monospace; }
+        .unit-badge { font-size: 13px; font-weight: 600; color: var(--brand-primary); background: rgba(125, 38, 90, 0.08); padding: 6px 12px; border-radius: 6px; }
+
+        .btn-action { display: inline-block; padding: 12px 24px; background: #374151; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; transition: 0.2s; margin-top: 20px; }
+        .btn-action:hover { background: #1F2937; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">VISION PORTAL</div>
+        <a href="/student/dashboard" class="nav-link">Dashboard</a>
+        <a href="/student/profile" class="nav-link">Personal Profile</a>
+        <a href="/student/courses" class="nav-link active">Course Registration</a>
+        <a href="/student/logout" class="nav-link" style="color: #F87171; margin-top: auto;">Sign Out</a>
+    </aside>
+
+    <main class="main">
+        <header>
+            <h1>Course Registration</h1>
+            <p>Manage and track your structural units assigned for this active academic session.</p>
+        </header>
+
+        <section class="status-banner">
+            <div>
+                <h2 style="font-size: 18px; font-weight: 700; color: var(--text-main);">Current Level Status: <%= student.level || '100' %> Level</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 2px;">Department: <%= student.department || 'General Academic' %></p>
+            </div>
+            <span class="badge-active">Registration Approved</span>
+        </section>
+
+        <section class="course-grid">
+            <div class="course-row">
+                <div class="course-info">
+                    <h3>Introduction to Software Architecture and Logic</h3>
+                    <p>SEN 101 • Core Compulsory Course</p>
+                </div>
+                <span class="unit-badge">3 Credit Units</span>
+            </div>
+
+            <div class="course-row">
+                <div class="course-info">
+                    <h3>Database Design and Administration Metrics</h3>
+                    <p>SEN 103 • Core Compulsory Course</p>
+                </div>
+                <span class="unit-badge">4 Credit Units</span>
+            </div>
+
+            <div class="course-row">
+                <div class="course-info">
+                    <h3>Structured Systems Analysis and Modeling</h3>
+                    <p>SEN 105 • Elective Unit</p>
+                </div>
+                <span class="unit-badge">3 Credit Units</span>
+            </div>
+        </section>
+
+        <a href="/student/dashboard" class="btn-action">← Back to Dashboard</a>
+    </main>
+
+</body>
+</html>

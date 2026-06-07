@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision University | Administrative Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #7D265A;
+            --brand-dark: #5D1C43;
+            --bg-main: #0F030B; /* Darker atmosphere for secure admin gate */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { background: var(--bg-main); background: radial-gradient(circle at center, #2D0B20 0%, var(--bg-main) 100%); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+
+        .login-card { background: var(--card-bg); width: 100%; max-width: 420px; border-radius: 20px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .brand { font-size: 22px; font-weight: 900; color: var(--brand-primary); text-align: center; letter-spacing: 1px; margin-bottom: 6px; }
+        .subtitle { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 32px; font-weight: 500; }
+
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .form-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-main); letter-spacing: 0.5px; }
+        .form-input { padding: 14px 16px; background: #F9FAFB; border: 1px solid var(--border-color); border-radius: 10px; font-size: 15px; color: var(--text-main); transition: 0.2s; outline: none; }
+        .form-input:focus { border-color: var(--brand-primary); background: #FFFFFF; box-shadow: 0 0 0 4px rgba(125, 38, 90, 0.1); }
+
+        /* Helper styles for eye positioning matching your admin dashboard UI setup */
+        .password-container { position: relative; width: 100%; }
+        .password-container .form-input { padding-right: 44px; width: 100%; }
+        .eye-toggle-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; padding: 4px; display: flex; align-items: center; justify-content: center; }
+
+        .btn-login { width: 100%; padding: 14px; background: var(--brand-primary); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+        .btn-login:hover { background: var(--brand-dark); transform: translateY(-1px); }
+        
+        .back-link { display: block; text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: 0.2s; }
+        .back-link:hover { color: var(--brand-primary); }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand">VISION ARCHIVE</div>
+        <p class="subtitle">Administrative Terminal Verification</p>
+
+        <form action="/admin/login" method="POST">
+            <div class="form-group">
+                <label class="form-label">System Username</label>
+                <input type="text" name="username" class="form-input" placeholder="e.g., admin" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Security Password</label>
+                <div class="password-container">
+                    <input type="password" id="adminPasswordInput" name="password" class="form-input" placeholder="••••••••" required>
+                    <button type="button" class="eye-toggle-btn">👁️</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">Verify Identity</button>
+        </form>
+
+        <a href="/student/login" class="back-link">← Switch to Student Gate</a>
+    </div>
+
+    <script>
+        document.querySelector('.eye-toggle-btn').addEventListener('click', function() {
+            const passwordField = document.getElementById('adminPasswordInput');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                this.textContent = '🙈';
+            } else {
+                passwordField.type = 'password';
+                this.textContent = '👁️';
+            }
+        });
+    </script>
+
+</body>
+</html>

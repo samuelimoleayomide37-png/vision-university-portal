@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision University | Student Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #7D265A;
+            --brand-dark: #5D1C43;
+            --bg-main: #F4F5F7;
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+        body { background: var(--bg-main); color: var(--text-main); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+
+        .auth-container { width: 100%; max-width: 440px; }
+        
+        .brand-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px; }
+        .brand-logo { width: 90px; height: 90px; object-fit: contain; margin-bottom: 16px; }
+        .brand-title { font-size: 24px; font-weight: 900; color: #12030C; letter-spacing: 1px; }
+        .brand-subtitle { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--brand-primary); letter-spacing: 1.5px; margin-top: 6px; }
+
+        .auth-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .auth-card h2 { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+        .auth-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .form-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-main); letter-spacing: 0.5px; }
+        .form-input { padding: 12px 16px; background: #F9FAFB; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; color: var(--text-main); outline: none; transition: 0.2s; width: 100%; }
+        .form-input:focus { border-color: var(--brand-primary); background: white; }
+        
+        /* New helper styles for the eye positioning inside your beautiful UI */
+        .password-container { position: relative; width: 100%; }
+        .password-container .form-input { padding-right: 44px; }
+        .eye-toggle-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; padding: 4px; display: flex; align-items: center; justify-content: center; }
+
+        .btn-submit { width: 100%; padding: 14px 24px; background: var(--brand-primary); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        .btn-submit:hover { background: var(--brand-dark); }
+
+        .auth-footer { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-muted); }
+        .auth-link { color: var(--brand-primary); font-weight: 600; text-decoration: none; transition: 0.1s; }
+        .auth-link:hover { text-decoration: underline; color: var(--brand-dark); }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="brand-header">
+            <img src="/images/logo.png" alt="Vision University Logo" class="brand-logo">
+            <div class="brand-title">VISION UNIVERSITY</div>
+            <div class="brand-subtitle">Student Portal </div>
+        </div>
+
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p>Securely sign in to access your course registry, metrics, and academic statements.</p>
+            
+            <form action="/student/login" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Matriculation Number</label>
+                    <input type="text" name="matricNumber" class="form-input" placeholder="e.g., 24MLS999" required autocomplete="off">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label class="form-label">Account Password</label>
+                    <div class="password-container">
+                        <input type="password" id="studentPasswordInput" name="password" class="form-input" placeholder="••••••••" required>
+                        <button type="button" class="eye-toggle-btn">👁️</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Authenticate Account</button>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="/admin/login" style="color: #7D265A; font-size: 14px; font-weight: 600; text-decoration: none; transition: 0.2s;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+                        Switch to Admin Portal &rarr;
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            New student? <a href="/student/register" class="auth-link">Create an account</a>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.eye-toggle-btn').addEventListener('click', function() {
+            const passwordField = document.getElementById('studentPasswordInput');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                this.textContent = '🙈';
+            } else {
+                passwordField.type = 'password';
+                this.textContent = '👁️';
+            }
+        });
+    </script>
+
+</body>
+</html>
